@@ -1,0 +1,72 @@
+<svg viewBox="0 0 760 560" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, system-ui, sans-serif" font-size="12" role="img" aria-label="Architecture: internet traffic reaches two app servers via CDN or directly; Wazuh agents ship events to the manager, which sends block commands back.">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7480"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9582b"/></marker>
+  </defs>
+  <rect width="760" height="560" fill="#ffffff"/>
+  <style>
+    .box{fill:#fff;stroke:#d5d9de;rx:8}
+    .t{font-weight:600;fill:#1b1f24;text-anchor:middle}
+    .s{fill:#5b6470;text-anchor:middle;font-size:11px}
+    .l{fill:#5b6470;font-size:11px}
+    .ln{stroke:#6b7480;stroke-width:1.4;fill:none;marker-end:url(#a)}
+    .rd{stroke:#d9582b;stroke-width:1.4;fill:none;stroke-dasharray:5 4;marker-end:url(#r)}
+  </style>
+
+  <!-- Internet -->
+  <rect x="40" y="10" width="680" height="38" class="box" fill="#f6f7f9"/>
+  <text x="380" y="34" class="t">Internet: visitors, scanners, bots</text>
+
+  <!-- CDN boxes -->
+  <rect x="50" y="78" width="130" height="44" class="box"/>
+  <text x="115" y="97" class="t">CDN</text><text x="115" y="112" class="s">Proxy and WAF</text>
+  <rect x="400" y="78" width="130" height="44" class="box"/>
+  <text x="465" y="97" class="t">CDN</text><text x="465" y="112" class="s">Proxy and WAF</text>
+
+  <path d="M115 48 V76" class="ln"/><path d="M465 48 V76" class="ln"/>
+  <path d="M260 48 V156" class="ln"/><text x="268" y="100" class="l">Direct to origin</text>
+  <path d="M610 48 V156" class="ln"/><text x="618" y="100" class="l">Direct to origin</text>
+  <path d="M115 122 V156" class="ln"/><path d="M465 122 V156" class="ln"/>
+
+  <!-- App server A -->
+  <rect x="30" y="140" width="320" height="170" rx="12" fill="#eef7f2" stroke="#9ccfb4"/>
+  <text x="44" y="157" fill="#1f6b48" font-weight="600">App server A (Nginx)</text>
+  <rect x="45" y="168" width="130" height="44" class="box"/><text x="110" y="187" class="t">Nginx</text><text x="110" y="202" class="s">realip module</text>
+  <rect x="205" y="168" width="130" height="44" class="box"/><text x="270" y="187" class="t">Web logs</text><text x="270" y="202" class="s">access.log</text>
+  <rect x="45" y="248" width="130" height="44" class="box"/><text x="110" y="267" class="t">AR script</text><text x="110" y="282" class="s">firewall-drop</text>
+  <rect x="205" y="248" width="130" height="44" class="box"/><text x="270" y="267" class="t">Wazuh agent</text><text x="270" y="282" class="s">Agent 001</text>
+  <path d="M175 190 H203" class="ln"/><path d="M270 212 V246" class="ln"/><path d="M205 270 H177" class="ln"/>
+
+  <!-- App server B -->
+  <rect x="380" y="140" width="350" height="170" rx="12" fill="#eef7f2" stroke="#9ccfb4"/>
+  <text x="394" y="157" fill="#1f6b48" font-weight="600">App server B (Apache)</text>
+  <rect x="395" y="168" width="140" height="44" class="box"/><text x="465" y="187" class="t">Apache</text><text x="465" y="202" class="s">mod_remoteip</text>
+  <rect x="570" y="168" width="145" height="44" class="box"/><text x="642" y="187" class="t">Web logs</text><text x="642" y="202" class="s">app-access.log</text>
+  <rect x="395" y="248" width="140" height="44" class="box"/><text x="465" y="267" class="t">AR script</text><text x="465" y="282" class="s">firewall-drop</text>
+  <rect x="570" y="248" width="145" height="44" class="box"/><text x="642" y="267" class="t">Wazuh agent</text><text x="642" y="282" class="s">Agent 002</text>
+  <path d="M535 190 H568" class="ln"/><path d="M642 212 V246" class="ln"/><path d="M570 270 H537" class="ln"/>
+
+  <!-- arrows to manager -->
+  <path d="M290 292 V372" class="ln"/><text x="298" y="335" class="l">Events, TCP 1514</text>
+  <path d="M680 292 V372" class="ln"/><text x="600" y="335" class="l">Events, TCP 1514</text>
+  <path d="M110 372 V296" class="rd"/><text x="118" y="335" class="l" fill="#d9582b">Block command</text>
+  <path d="M465 372 V296" class="rd"/><text x="473" y="335" class="l" fill="#d9582b">Block command</text>
+
+  <!-- Manager -->
+  <rect x="30" y="352" width="700" height="198" rx="12" fill="#f1f0fb" stroke="#b7b2e6"/>
+  <text x="44" y="542" fill="#4a3fa8" font-weight="600">Wazuh manager host (4.9.2)</text>
+  <rect x="50" y="374" width="660" height="40" class="box"/>
+  <text x="380" y="391" class="t">remoted and authd</text><text x="380" y="406" class="s">Agent channel TCP 1514, enrollment TCP 1515</text>
+
+  <rect x="580" y="438" width="130" height="40" class="box"/><text x="645" y="455" class="t">analysisd</text><text x="645" y="469" class="s">Decoders + rules</text>
+  <rect x="420" y="438" width="130" height="40" class="box"/><text x="485" y="455" class="t">alerts.json</text><text x="485" y="469" class="s">Local alert file</text>
+  <rect x="260" y="438" width="130" height="40" class="box"/><text x="325" y="455" class="t">Filebeat</text><text x="325" y="469" class="s">Ships alerts</text>
+  <rect x="100" y="438" width="130" height="40" class="box"/><text x="165" y="455" class="t">Indexer</text><text x="165" y="469" class="s">OpenSearch :9200</text>
+  <rect x="100" y="490" width="130" height="40" class="box"/><text x="165" y="507" class="t">Dashboard</text><text x="165" y="521" class="s">HTTPS :443</text>
+  <rect x="260" y="490" width="130" height="40" class="box"/><text x="325" y="507" class="t">Analyst</text><text x="325" y="521" class="s">Browser, HTTPS</text>
+  <rect x="580" y="490" width="130" height="40" class="box"/><text x="645" y="507" class="t">Email</text><text x="645" y="521" class="s">Level 10 and up</text>
+
+  <path d="M645 414 V436" class="ln"/>
+  <path d="M580 458 H552" class="ln"/><path d="M420 458 H392" class="ln"/><path d="M260 458 H232" class="ln"/>
+  <path d="M165 478 V488" class="ln"/><path d="M260 510 H232" class="ln"/><path d="M645 478 V488" class="ln"/>
+</svg>
